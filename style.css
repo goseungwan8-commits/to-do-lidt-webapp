@@ -1,3 +1,4 @@
+
 * {
   box-sizing: border-box;
 }
@@ -37,6 +38,7 @@ body {
   color: #64748b;
 }
 
+/* 입력 영역 */
 .input-group {
   display: flex;
   gap: 8px;
@@ -53,7 +55,6 @@ body {
   border: 1.5px solid #cbd5e1;
   border-radius: 12px;
   outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
 #todoInput:focus {
@@ -62,7 +63,19 @@ body {
   box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
 }
 
-button[onclick="addTodo()"] {
+/* 우선순위 선택 */
+#prioritySelect {
+  padding: 10px;
+  font-size: 14px;
+  color: #334155;
+  background-color: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+/* 추가 버튼 */
+#addBtn {
   padding: 12px 18px;
   font-size: 15px;
   font-weight: 600;
@@ -72,17 +85,13 @@ button[onclick="addTodo()"] {
   border-radius: 12px;
   cursor: pointer;
   flex-shrink: 0;
-  transition: background-color 0.2s ease, transform 0.1s ease;
 }
 
-button[onclick="addTodo()"]:hover {
+#addBtn:hover {
   background-color: #4338ca;
 }
 
-button[onclick="addTodo()"]:active {
-  transform: scale(0.98);
-}
-
+/* 할 일 개수 */
 #todoCount {
   margin: 16px 0;
   padding: 9px 14px;
@@ -94,6 +103,37 @@ button[onclick="addTodo()"]:active {
   border-radius: 10px;
 }
 
+/* 필터 영역 */
+.filter-group {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.filter-btn {
+  flex: 1;
+  padding: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #64748b;
+  background-color: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.filter-btn:hover {
+  background-color: #e2e8f0;
+}
+
+.filter-btn.active {
+  color: #ffffff;
+  background-color: #4f46e5;
+  border-color: #4f46e5;
+}
+
+/* 할 일 목록 */
 #todoList {
   list-style: none;
   margin: 0;
@@ -111,12 +151,6 @@ button[onclick="addTodo()"]:active {
   border: 1px solid #e2e8f0;
   border-radius: 14px;
   box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-#todoList li:hover {
-  border-color: #cbd5e1;
-  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.06);
 }
 
 .todo-text {
@@ -127,11 +161,6 @@ button[onclick="addTodo()"]:active {
   text-align: center;
   cursor: pointer;
   word-break: break-word;
-  transition: color 0.2s ease;
-}
-
-.todo-text:hover {
-  color: #4f46e5;
 }
 
 .completed {
@@ -139,10 +168,31 @@ button[onclick="addTodo()"]:active {
   color: #94a3b8;
 }
 
-.completed:hover {
-  color: #94a3b8;
+/* 우선순위 표시 */
+.priority {
+  padding: 5px 9px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 8px;
+  white-space: nowrap;
 }
 
+.priority-high {
+  color: #dc2626;
+  background-color: #fef2f2;
+}
+
+.priority-normal {
+  color: #d97706;
+  background-color: #fffbeb;
+}
+
+.priority-low {
+  color: #2563eb;
+  background-color: #eff6ff;
+}
+
+/* 삭제 버튼 */
 #todoList li button {
   padding: 7px 12px;
   font-size: 13px;
@@ -153,7 +203,6 @@ button[onclick="addTodo()"]:active {
   border-radius: 9px;
   cursor: pointer;
   flex-shrink: 0;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 #todoList li button:hover {
@@ -162,6 +211,27 @@ button[onclick="addTodo()"]:active {
   border-color: #dc2626;
 }
 
+/* 전체 초기화 버튼 */
+#resetBtn {
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #dc2626;
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+#resetBtn:hover {
+  color: #ffffff;
+  background-color: #dc2626;
+}
+
+/* 모바일 화면 */
 @media (max-width: 480px) {
   body {
     padding: 20px 12px;
@@ -181,27 +251,17 @@ button[onclick="addTodo()"]:active {
   }
 
   #todoInput,
-  button[onclick="addTodo()"] {
+  #prioritySelect,
+  #addBtn {
     width: 100%;
   }
 
   #todoList li {
-    flex-direction: column;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 10px;
   }
 
   .todo-text {
     width: 100%;
   }
-
-  #todoList li button {
-    width: 100%;
-  }
-}
-
-li button:hover {
-  color: #ffffff;
-  background-color: #ef4444;
-  border-color: #ef4444;
 }
